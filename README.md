@@ -6,13 +6,27 @@ Zyabra is a self-hosted personal AI assistant for Telegram, Discord and the web.
 
 > This showcase contains documentation and screenshots. The assistant and the console are maintained separately.
 
+[Real-world use cases](#real-world-use-cases) · [Screenshots](#screenshots) · [Console reference](docs/SETTINGS.md) · [Architecture](#architecture)
+
 ![Zyabra owner console with connected platforms, scheduled tasks and recent actions](docs/screenshots/01-overview.png)
 
-![A reminder request in the web chat, followed by the tool call in the run history](docs/reminder-walkthrough.gif)
+## Real-world use cases
 
-*The recorded walkthrough uses a scripted reminder flow. The console UI is real. The response and the tool result are supplied by the demo.*
+### From an apartment shortlist to automatic alerts
 
-[Console reference](docs/SETTINGS.md) · [Screenshots](#screenshots) · [Architecture](#architecture)
+Several listings on the same street were hard to tell apart in chat. Zyabra gave each apartment a fixed number so the owner could say “keep #3, drop #10.” It then moved the reviewed listings and favorites into a separate Docker service that checked for new matches and tracked prices on favorites. A test alert arrived in Telegram.
+
+### An OBS recording came back as a timestamped transcript
+
+The owner asked for the latest recording in the OBS folder on his Mac. Zyabra found the recording, transferred it to the server and ran Whisper on the GPU. It returned a text file in Telegram with **135 timestamped segments** from **17 minutes and 34 seconds** of audio.
+
+### A fragment of a search query was enough to recover the tire size
+
+The owner remembered that an old winter-tire search contained two digits followed by a slash. Zyabra looked through Firefox history on the Mac and found the original search and visits to retailers. It recovered the size, **235/55 R18**, used it to find alternatives and saved it for later.
+
+### A screenshot led to a fix for noisy GPS tracks
+
+The owner sent a screenshot of the iPhone map drawing a tangle of lines while the phone stayed in one place. Zyabra compared it with the recorded samples and changed how the map draws tracks. The map now filters out small jumps within the accuracy radius and groups stationary samples into one marker with the stop duration.
 
 ## Highlights
 
@@ -24,6 +38,10 @@ Zyabra is a self-hosted personal AI assistant for Telegram, Discord and the web.
 - **Device activity.** The Mac journal shows events from connected devices such as app switches, media playback, sleep and battery changes. The iPhone map shows timestamped samples with accuracy radii, saved places and an optional public transit layer.
 
 ## Screenshots
+
+![A reminder request in the web chat, followed by the tool call in the run history](docs/reminder-walkthrough.gif)
+
+*The recorded walkthrough shows the console with a scripted reminder and sample tool results.*
 
 | Conversation and execution | Automation |
 | --- | --- |
@@ -74,7 +92,7 @@ flowchart LR
 
 ## Demo data
 
-The Russian-language UI is the interface used by the assistant. The conversations, participants, accounts, run history, voice profile counts, and device events shown here are sample data. The iPhone track, street grid and transit lines are illustrative. No live integrations are involved in the capture.
+The Russian-language UI is the interface used by the assistant. The conversations, participants, accounts, run history, voice profile counts and device events shown in the screenshots and walkthrough are sample data. The iPhone track, street grid and transit lines are illustrative.
 
 ---
 
